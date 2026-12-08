@@ -1,0 +1,11 @@
+ID,Name,Type,Condition,Amount
+1,Hummer,Tool,Mint,10
+2,Nails,Fasteners,Good,450
+2,Nails,Fasteners,Bad,100
+3,Canned Beans,Food,Mint,85
+4,Bottled Water,Water,Good,200
+5,Bandages,Medical,Average,60
+6,Antibiotics,Medical,Mint,15
+7,Flashlight,Electronics,Bad,8
+8,Batteries,Electronics,Average,42
+9,Axe,Tool,Good,5

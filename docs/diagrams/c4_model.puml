@@ -1,0 +1,36 @@
+@startuml C4_Context
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+title System Context Diagram (Level 1) - Zomboid Accounting System
+
+Person(survivor, "Survivor / Quartermaster", "Community member managing and auditing essential survival supplies during the Z32-19 outbreak.")
+System(zomboid_sys, "Zomboid Accounting System", "Tracks survival inventory, calculates condition statistics, and supports bulk CSV imports and CRUD operations.")
+System_Ext(google_sheets, "Google Sheets", "External spreadsheet tool used by survivors to record raw item lists and export CSV files.")
+
+Rel(survivor, google_sheets, "Records supplies and exports .csv")
+Rel(survivor, zomboid_sys, "Views inventory, searches items, checks condition stats, manages records via Web UI or CLI")
+Rel(zomboid_sys, google_sheets, "Imports exported .csv files", "CSV File")
+@enduml
+
+@startuml C4_Container
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+title Container Diagram (Level 2) - Zomboid Accounting System
+
+Person(survivor, "Survivor / Quartermaster", "Community member managing survival supplies.")
+
+System_Boundary(zomboid_boundary, "Zomboid Accounting System") {
+    Container(web_app, "Single-Page Web Application", "React, Vite", "Provides interactive UI for paginated browsing, search, analytics, and CRUD management.")
+    Container(cli_app, "CLI Tool", "Python, argparse", "Provides terminal commands for pagination, lookup, search, and condition statistics.")
+    Container(api_server, "REST API Server", "Python, FastAPI, Uvicorn", "Exposes HTTP/JSON endpoints duplicating CLI functions and providing CRUD operations.")
+    Container(core_lib, "Zomboid Core Library", "Python", "Implements extensible readers (CSV/JSON/XML), streaming pagination, and condition analytics.")
+    ContainerDb(database, "Inventory Database", "SQLite", "Stores persisted item records with indexed ID and Name columns.")
+}
+
+Rel(survivor, web_app, "Uses", "HTTPS")
+Rel(survivor, cli_app, "Executes commands", "Terminal")
+Rel(web_app, api_server, "Makes API calls", "JSON/HTTP")
+Rel(api_server, core_lib, "Uses analytics & CSV import")
+Rel(api_server, database, "Reads/Writes item records", "SQL / SQLite")
+Rel(cli_app, core_lib, "Invokes library methods")
+@enduml
